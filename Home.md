@@ -24,3 +24,27 @@ and then start your indexation process.
 
 
 Ones the process is finished, change your schema back to previous version. 
+
+
+## Cleaning cache
+
+There are two types of caches. First one is called L1 and it is dedicated for not frequently used terms. Cleaning of this cache is driven by the time interval.  Ones time slot run out, the cache is completely deleted. Deleting trigger is the pushing of new item into cache.  
+
+If there are items which are used more frequently then threshold value, the item is moved to cache called L2. This cache is dedicated for more frequently terms. It is also driven by time interval but unlike L1 the interval is much bigger. 
+
+
+## Settings
+
+The intervals can be passed to solr by system property.  
+  * surviveL1 - time slot for cache L1, default value is 1 hour  
+  * surviveL2 - time slot for cache L2, default value is 8 hour 
+  * l1L2 -   threshold value for promoting items from L1 to L2, default value is 40 
+
+Example of passign arguments:
+```
+solr start -f  -a "-DsurviveL1=30000 -DsurviveL2=3600000 -Dl1L2=2"
+```  
+
+
+
+ 
